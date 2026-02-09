@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Georgiana 🤍</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #f6e6e9, #fdfcfb);
+      font-family: "Georgia", serif;
+      text-align: center;
+    }
+
+    /* Tap screen */
+    .tap-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #8b3a3a, #b76e79);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 10;
+      transition: opacity 0.8s ease;
+    }
+
+    .tap-screen h1 {
+      font-weight: normal;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .tap-screen p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.96);
+      padding: 35px 25px;
+      border-radius: 18px;
+      width: 90%;
+      max-width: 360px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      z-index: 2;
+    }
+
+    h1 {
+      color: #8b3a3a;
+      font-size: 28px;
+      margin-bottom: 12px;
+      font-weight: normal;
+    }
+
+    p {
+      font-size: 19px;
+      margin-bottom: 28px;
+      color: #444;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      font-family: "Georgia", serif;
+    }
+
+    #yesBtn {
+      background: #8b3a3a;
+      color: white;
+    }
+
+    #noBtn {
+      position: absolute;
+      background: #e0dede;
+      color: #666;
+      left: 140px;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: rgba(139, 58, 58, 0.35);
+      font-size: 18px;
+      animation: floatUp 9s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Tap to start -->
+  <div class="tap-screen" onclick="startExperience()">
+    <h1>Tap to begin 🤍</h1>
+    <p>A little something just for you</p>
+  </div>
+
+  <!-- Music -->
+  <audio id="music" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9e5b0b7b7e.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>My dearest Georgiana 🤍</h1>
+    <p>Would you do me the honor of being my Valentine?</p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="yesClicked()">Yes 🤍</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const music = document.getElementById("music");
+    const tapScreen = document.querySelector(".tap-screen");
+    let scale = 1;
+
+    function startExperience() {
+      music.play();
+      tapScreen.style.opacity = "0";
+      setTimeout(() => tapScreen.remove(), 800);
+    }
+
+    function moveButton() {
+      const x = Math.random() * 200;
+      const y = Math.random() * 50;
+      scale -= 0.04;
+      noBtn.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+    }
+
+    noBtn.addEventListener("touchstart", moveButton);
+    noBtn.addEventListener("mouseover", moveButton);
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          flex-direction:column;
+          background:linear-gradient(135deg,#8b3a3a,#b76e79);
+          font-family:Georgia, serif;
+          text-align:center;
+          color:white;
+          padding:20px;
+        ">
+          <h1 style="font-size:34px;font-weight:normal;">
+            You have made me the happiest 🤍
+          </h1>
+          <p style="font-size:22px;margin-top:10px;">
+            Forever grateful to call you my Valentine.
+          </p>
+        </div>
+      `;
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "🤍";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 12 + 14 + "px";
+      heart.style.animationDuration = Math.random() * 4 + 7 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }, 500);
+  </script>
+
+</body>
+</html>
